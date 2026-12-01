@@ -1,0 +1,8 @@
+/* Names and summaries of the Tamil Nadu schemes in four languages. Loaded after
+   lang.js: it only ADDS entries to SCHEME_TEXT. Draft wording: have a native
+   speaker review it. */
+Object.assign(SCHEME_TEXT, {
+ "tn-pudhumai-penn": {"en": ["Pudhumai Penn Scheme", "Monthly financial help for girl students from government schools who go on to higher education."], "ta": ["புதுமைப் பெண் திட்டம்", "அரசுப் பள்ளிகளில் படித்து உயர்கல்விக்குச் செல்லும் மாணவிகளுக்கான மாதாந்திர நிதி உதவி."], "hi": ["पुदुमै पेण योजना", "सरकारी स्कूलों से पढ़कर उच्च शिक्षा में जाने वाली छात्राओं के लिए मासिक आर्थिक सहायता।"], "ur": ["پدومئی پین اسکیم", "سرکاری اسکولوں سے پڑھ کر اعلیٰ تعلیم میں جانے والی طالبات کے لیے ماہانہ مالی مدد۔"]},
+ "tn-tamil-pudhalvan": {"en": ["Tamil Pudhalvan Scheme", "Monthly financial help for boy students from government schools who go on to higher education."], "ta": ["தமிழ்ப் புதல்வன் திட்டம்", "அரசுப் பள்ளிகளில் படித்து உயர்கல்விக்குச் செல்லும் மாணவர்களுக்கான மாதாந்திர நிதி உதவி."], "hi": ["तमिल पुदलवन योजना", "सरकारी स्कूलों से पढ़कर उच्च शिक्षा में जाने वाले छात्रों के लिए मासिक आर्थिक सहायता।"], "ur": ["تمل پدلون اسکیم", "سرکاری اسکولوں سے پڑھ کر اعلیٰ تعلیم میں جانے والے طلبہ کے لیے ماہانہ مالی مدد۔"]},
+ "tn-magalir-urimai": {"en": ["Magalir Urimai Thogai", "Monthly financial assistance for eligible women who head their households."], "ta": ["மகளிர் உரிமைத் தொகை", "குடும்பத் தலைவியாக உள்ள தகுதியான பெண்களுக்கான மாதாந்திர நிதி உதவி."], "hi": ["महिला उरिमै थोगई", "परिवार की मुखिया पात्र महिलाओं के लिए मासिक आर्थिक सहायता।"], "ur": ["مگالیر اُریمئی تھوگئی", "گھر کی سربراہ اہل خواتین کے لیے ماہانہ مالی مدد۔"]}
+});

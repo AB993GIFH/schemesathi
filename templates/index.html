@@ -16,6 +16,30 @@ input,select{width:100%;padding:12px;margin-top:6px;font-size:16px;border:1px so
 button{width:100%;margin-top:20px;padding:14px;font-size:18px;background:#F2A104;color:#1A2B34;border:0;border-radius:8px;font-weight:bold}
 .card{background:#fff;border-radius:10px;padding:14px;margin-top:12px}
 .card h3{margin:0 0 6px;color:#0F4C5C}
+textarea{width:100%;padding:12px;margin-top:6px;font-size:16px;font-family:inherit;border:1px solid #9FC5CC;border-radius:8px;box-sizing:border-box}
+#chat{margin-top:28px;border-top:2px solid #9FC5CC;padding-top:8px}
+#chat h2{color:#0F4C5C;margin:12px 0 4px}
+.note{font-size:14px;color:#44606a;margin:6px 0}
+.msg{border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{background:#D6E8EC}
+.msg.bot{border-inline-start:4px solid #0F4C5C}
+.msg.pending{color:#44606a;font-style:italic}
+.msg.error{background:#FDECEA;color:#7A1C12}
+.tag{font-size:13px;font-weight:bold;margin-bottom:4px}
+.tag.live{color:#146C2E}
+.tag.demo,.tag.fallback{color:#8A5A00}
+button:disabled{opacity:.6}
+#map{margin-top:28px;border-top:2px solid #9FC5CC;padding-top:8px}
+#map h2{color:#0F4C5C;margin:12px 0 4px}
+#map-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;direction:ltr;margin-top:10px}
+.tile{width:auto;margin:0;padding:2px 0;min-height:46px;font-size:12px;line-height:1.2;border:2px solid transparent;border-radius:6px;color:#1A2B34;font-weight:bold}
+.tile small{display:block;font-weight:normal;font-size:12px}
+.tile.l0{background:#fff}
+.tile.l1{background:#D6E8EC}
+.tile.l2{background:#9FC5CC}
+.tile.l3{background:#0F4C5C;color:#fff}
+.tile[aria-pressed="true"]{border-color:#F2A104;box-shadow:0 0 0 2px #F2A104}
+.note.warn{color:#8A5A00;font-weight:bold}
 </style>
 </head>
 <body>
@@ -49,20 +73,49 @@ button{width:100%;margin-top:20px;padding:14px;font-size:18px;background:#F2A104
 </select>
 <button onclick="findSchemes()" data-t="button"></button>
 <div id="results"></div>
+<section id="map" aria-labelledby="map-title">
+<h2 id="map-title" data-t="mapTitle"></h2>
+<p class="note" data-t="mapHelp"></p>
+<div id="map-grid"></div>
+<label for="map-select" data-t="mapState"></label>
+<select id="map-select"></select>
+<div id="map-district-box" hidden>
+<label for="map-district" data-t="mapDistrict"></label>
+<select id="map-district"></select>
+</div>
+<p id="map-status" class="note" role="status"></p>
+<div id="map-list"></div>
+</section>
+<section id="chat" aria-labelledby="chat-title">
+<h2 id="chat-title" data-t="chatTitle"></h2>
+<p id="chat-mode" class="note" role="status"></p>
+<div id="chat-log" aria-live="polite"></div>
+<label for="chat-input" data-t="chatLabel"></label>
+<textarea id="chat-input" rows="2" maxlength="600"></textarea>
+<button id="chat-send" type="button" data-t="chatSend"></button>
+<p class="note" data-t="chatDisclaimer"></p>
+</section>
 </main>
 <script src="/static/lang.js"></script>
+<script src="/static/i18n/en.js"></script>
+<script src="/static/i18n/ta.js"></script>
+<script src="/static/i18n/hi.js"></script>
+<script src="/static/i18n/ur.js"></script>
+<script src="/static/i18n/schemes.js"></script>
 <script>
 var currentLang = "en";
 var lastList = null;
-function t(key) { return LANG[currentLang][key]; }
+function tr(code, key) { var l = LANG[code] || {}; return (l[key] !== undefined) ? l[key] : LANG.en[key]; }
+function t(key) { return tr(currentLang, key); }
 function setLang(code) {
   currentLang = code;
   document.body.dir = (code === "ur") ? "rtl" : "ltr";
   document.documentElement.lang = code;
   document.querySelectorAll("[data-t]").forEach(function (el) {
-    el.textContent = LANG[code][el.getAttribute("data-t")];
+    el.textContent = tr(code, el.getAttribute("data-t"));
   });
   if (lastList) render(lastList);
+  if (window.onLangChange) { window.onLangChange(code); }
 }
 function render(list) {
   var box = document.getElementById("results");
@@ -78,18 +131,24 @@ function render(list) {
   box.innerHTML = html;
 }
 function findSchemes() {
-  var params = new URLSearchParams({
-    age: document.getElementById("age").value || 0,
-    income: document.getElementById("income").value || 0,
-    occupation: document.getElementById("occupation").value,
-    gender: document.getElementById("gender").value
+  // Send only fields the person filled in. A blank field is unknown, not 0.
+  var params = new URLSearchParams();
+  ["age", "income", "occupation", "gender"].forEach(function (id) {
+    var v = document.getElementById(id).value;
+    if (v !== "") { params.set(id, v); }
   });
   fetch("/check?" + params)
     .then(function (r) { return r.json(); })
-    .then(function (list) { lastList = list; render(list); });
+    .then(function (list) {
+      if (!Array.isArray(list)) { list = []; }
+      lastList = list;
+      render(list);
+    });
 }
 setLang("en");
 </script>
 <script src="/static/apply.js"></script>
+<script src="/static/chat.js"></script>
+<script src="/static/map.js"></script>
 </body>
 </html>
